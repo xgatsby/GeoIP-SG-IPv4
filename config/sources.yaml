@@ -1,4 +1,4 @@
-# GeoIP Indonesia IPv4 — Source Registry
+﻿# GeoIP Singapore IPv4 — Source Registry
 # Referensi kebijakan: docs/data-sources.md & docx.md (PRD/TDS v1.0)
 #
 # status lisensi (license_status):
@@ -43,7 +43,7 @@ sources:
     provider: DB-IP
     category: geolocation
     role: secondary
-    enabled: true
+    enabled: false
     local_dir: data/raw/geolocation/db-ip
     expected_formats: [mmdb, csv, gzip]
     file_patterns: ["*dbip-country*", "*db-ip*"]
@@ -58,7 +58,7 @@ sources:
     provider: IP2Location
     category: geolocation
     role: secondary
-    enabled: true
+    enabled: false
     local_dir: data/raw/geolocation/ip2location
     expected_formats: [mmdb, csv, zip]
     file_patterns: ["*ip2location*", "*ip-country*"]
@@ -73,7 +73,7 @@ sources:
     provider: IPinfo
     category: geolocation
     role: primary
-    enabled: true
+    enabled: false
     local_dir: data/raw/geolocation/ipinfo
     expected_formats: [mmdb, csv, json, gzip]
     file_patterns: ["*ipinfo*"]
@@ -99,7 +99,7 @@ sources:
     notes: "Hanya untuk enrichment origin_asn; tidak boleh digunakan sebagai klaim lokasi JP."
 
   - id: ipverse-rir-id
-    name: IPverse RIR IP Indonesia (APNIC Aggregated)
+    name: IPverse RIR IP Singapore (APNIC Aggregated)
     provider: IPverse
     category: registry
     role: supporting
@@ -111,14 +111,14 @@ sources:
     license: "Public Domain (APNIC RIR data)"
     license_status: verified
     freshness_max_days: 7
-    notes: "APNIC RIR allocations for Indonesia, registry evidence only (not geolocation claim)"
+    notes: "APNIC RIR allocations for Singapore, registry evidence only (not geolocation claim)"
 
   - id: ipscope-lite
     name: ipscope Lite MMDB
     provider: ipscope
     category: geolocation
     role: secondary
-    enabled: true
+    enabled: false
     local_dir: data/raw/geolocation/ipscope
     expected_formats: [mmdb]
     file_patterns: ["*ipscope*"]
@@ -147,16 +147,76 @@ sources:
     name: APNIC Delegated Extended Stats
     provider: APNIC
     category: registry
-    role: supporting
-    enabled: false
+    role: primary
+    enabled: true
     local_dir: data/raw/registry/apnic
-    expected_formats: [txt, gzip]
+    expected_formats: [txt, rir]
     file_patterns: ["*delegated-apnic*"]
     url: "https://ftp.apnic.net/stats/apnic/"
     license: "APNIC Statistics Terms"
     license_status: verified
     freshness_max_days: 30
-    notes: "Bukti alokasi registrasi regional Asia-Pasifik (allocation_country)."
+    notes: "PRIMARY SOURCE: APNIC RIR official allocations for Singapore (SG). 1,791+ IPv4 allocations. Authoritative registry data."
+
+  - id: dbip-country-sg
+    name: DB-IP Country Lite Singapore
+    provider: DB-IP
+    category: geolocation
+    role: primary
+    enabled: true
+    local_dir: data/raw/geolocation/dbip-sg
+    expected_formats: [mmdb, gzip]
+    file_patterns: ["*dbip-country-lite*"]
+    url: "https://db-ip.com/db/download/ip-to-country-lite"
+    license: "CC BY 4.0 (attribution required)"
+    license_status: restricted
+    freshness_max_days: 45
+    notes: "Commercial-grade country-level geolocation database (December 2026)"
+
+  - id: google-geofeed-sg
+    name: Google Cloud Singapore Geofeed
+    provider: Google
+    category: geofeed
+    role: supporting
+    enabled: true
+    local_dir: data/raw/geofeed/google
+    expected_formats: [csv]
+    file_patterns: ["*google*.csv"]
+    url: ""
+    license: "RFC 8805 Geofeed"
+    license_status: verified
+    freshness_max_days: 30
+    notes: "Google Cloud geofeed with Singapore locations"
+
+  - id: vultr-geofeed-sg
+    name: Vultr/Constant Singapore Geofeed
+    provider: Vultr (AS20473)
+    category: geofeed
+    role: supporting
+    enabled: true
+    local_dir: data/raw/geofeed/vultr
+    expected_formats: [csv]
+    file_patterns: ["*vultr*.csv", "*download*.csv"]
+    url: ""
+    license: "RFC 8805 Geofeed"
+    license_status: verified
+    freshness_max_days: 30
+    notes: "Vultr/Constant.com geofeed (AS20473) with Singapore region data"
+
+  - id: precompiled-sg-json
+    name: Pre-compiled Singapore IP JSON
+    provider: Unknown
+    category: geolocation
+    role: secondary
+    enabled: false
+    local_dir: data/inbox/unclassified/SG database
+    expected_formats: [json]
+    file_patterns: ["*geoip-sg*.json"]
+    url: ""
+    license: "Unknown"
+    license_status: unknown
+    freshness_max_days: 365
+    notes: "Pre-compiled Singapore CIDR lists for validation/comparison only"
 
   - id: jpnic-delegated
     name: JPNIC Statistics
@@ -234,28 +294,28 @@ sources:
     notes: "Atribut analisis anycast; bukan alasan otomatis untuk menghapus prefix."
 
   - id: manual-addition
-    name: Manual Indonesia IPv4 Additions
+    name: Manual Singapore IPv4 Additions
     provider: Internal
     category: geolocation
     role: primary
-    enabled: true
+    enabled: false
     local_dir: data/manual
     expected_formats: [csv]
-    file_patterns: ["*manual*", "*indonesia*"]
+    file_patterns: ["*manual*", "*singapore*"]
     url: ""
     license: "Internal/Manual"
     license_status: verified
     freshness_max_days: 365
-    notes: "Manually verified Indonesia IPs from actual traffic logs (Zenlayer MLBB, etc.)"
+    notes: "Manually verified Singapore IPs from actual traffic logs (Zenlayer MLBB, etc.)"
 
-  # === CLOUD PROVIDERS INDONESIA ===
+  # === CLOUD PROVIDERS SINGAPORE ===
   
   - id: aws-jakarta
     name: AWS Jakarta Region (ap-southeast-3)
     provider: Amazon Web Services
     category: geolocation
     role: primary
-    enabled: true
+    enabled: false
     local_dir: data/raw/cloud/aws
     expected_formats: [json]
     file_patterns: ["*ip-ranges*.json"]
@@ -272,7 +332,7 @@ sources:
     provider: Google Cloud Platform
     category: geolocation
     role: primary
-    enabled: true
+    enabled: false
     local_dir: data/raw/cloud/gcp
     expected_formats: [json]
     file_patterns: ["*cloud*.json", "*gcp*.json"]
@@ -289,7 +349,7 @@ sources:
     provider: Oracle Cloud Infrastructure
     category: geolocation
     role: primary
-    enabled: true
+    enabled: false
     local_dir: data/raw/cloud/oracle
     expected_formats: [json]
     file_patterns: ["*public_ip_ranges*.json", "*oracle*.json"]
@@ -299,14 +359,14 @@ sources:
     freshness_max_days: 7
     cloud_provider: oracle
     cloud_region: ap-batam-1
-    notes: "Oracle Cloud Batam (Indonesia North) region IPs"
+    notes: "Oracle Cloud Batam (Singapore North) region IPs"
 
   - id: azure-jakarta
-    name: Microsoft Azure Indonesia Central
+    name: Microsoft Azure Singapore Central
     provider: Microsoft Azure
     category: geolocation
     role: primary
-    enabled: true
+    enabled: false
     local_dir: data/raw/cloud/azure
     expected_formats: [json]
     file_patterns: ["*ServiceTags*.json", "*azure*.json"]
@@ -315,8 +375,8 @@ sources:
     license_status: verified
     freshness_max_days: 7
     cloud_provider: azure
-    cloud_region: indonesiacentral
-    notes: "Azure Indonesia Central region IPs, filter from ServiceTags_Public_*.json"
+    cloud_region: singaporecentral
+    notes: "Azure Singapore Central region IPs, filter from ServiceTags_Public_*.json"
 
   - id: huawei-jakarta
     name: Huawei Cloud Jakarta Region (ap-southeast-4)
@@ -333,8 +393,8 @@ sources:
     freshness_max_days: 30
     notes: "RFC 8805 Geofeed format, filter country=ID (requires geofeed parser)"
 
-  - id: zenlayer-indonesia
-    name: Zenlayer Edge Cloud Indonesia
+  - id: zenlayer-singapore
+    name: Zenlayer Edge Cloud Singapore
     provider: Zenlayer
     category: geolocation
     role: primary
@@ -346,4 +406,4 @@ sources:
     license: "RFC 8805 Geofeed"
     license_status: verified
     freshness_max_days: 30
-    notes: "RFC 8805 Geofeed format, includes 82.38.107.0/23 MLBB Indonesia node (requires geofeed parser)"
+    notes: "RFC 8805 Geofeed format, includes 82.38.107.0/23 MLBB Singapore node (requires geofeed parser)"

@@ -1,4 +1,4 @@
-package tests
+﻿package tests
 
 import (
 	"archive/zip"
@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"geoip-indonesia-ipv4/src/file_detection"
-	"geoip-indonesia-ipv4/src/models"
-	"geoip-indonesia-ipv4/src/normalization"
-	"geoip-indonesia-ipv4/src/parsers"
+	"geoip-singapore-ipv4/src/file_detection"
+	"geoip-singapore-ipv4/src/models"
+	"geoip-singapore-ipv4/src/normalization"
+	"geoip-singapore-ipv4/src/parsers"
 )
 
 func TestRangeToCIDRConversion(t *testing.T) {

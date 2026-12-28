@@ -1,4 +1,4 @@
-package reconciliation
+﻿package reconciliation
 
 import (
 	"encoding/binary"
@@ -11,7 +11,7 @@ import (
 	"sort"
 	"time"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 
 	"go4.org/netipx"
 )

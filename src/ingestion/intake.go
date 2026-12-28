@@ -1,4 +1,4 @@
-package ingestion
+﻿package ingestion
 
 import (
 	"crypto/sha256"
@@ -12,9 +12,9 @@ import (
 	"sort"
 	"time"
 
-	"geoip-indonesia-ipv4/src/config"
-	"geoip-indonesia-ipv4/src/file_detection"
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/config"
+	"geoip-singapore-ipv4/src/file_detection"
+	"geoip-singapore-ipv4/src/models"
 )
 
 // ComputeSHA256 menghitung hash SHA-256 hex lowercase dari sebuah file.

@@ -1,4 +1,4 @@
-package parsers
+﻿package parsers
 
 import (
 	"encoding/json"
@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 )
 
 // CloudProviderParser khusus untuk AWS, GCP, Oracle, Azure JSON format
@@ -37,7 +37,7 @@ func (p *CloudProviderParser) Inspect(path string, sampleSize int) (models.Inspe
 	res.SchemaDescription = schemaDesc
 	res.HasIPData = true
 	res.HasCountryMapping = true // Cloud providers implicitly map to country via region
-	res.HasIDRecords = true      // If we're parsing Indonesia regions
+	res.HasIDRecords = true      // If we're parsing Singapore regions
 
 	for _, r := range records {
 		res.SampledRecords++
@@ -73,7 +73,7 @@ func (p *CloudProviderParser) Parse(path string, src models.SourceConfig) ([]mod
 		records[i].SourceRole = src.Role
 		records[i].Category = src.Category
 		records[i].SourceFile = path
-		records[i].CountryCode = "ID" // Indonesia
+		records[i].CountryCode = "ID" // Singapore
 	}
 
 	return records, nil
@@ -186,7 +186,7 @@ func (p *CloudProviderParser) parseGCP(data []byte, limit int) ([]models.RawReco
 }
 
 // parseOracle parses Oracle public_ip_ranges.json format
-// Filter by region: ap-batam-1 (Indonesia North)
+// Filter by region: ap-batam-1 (Singapore North)
 func (p *CloudProviderParser) parseOracle(data []byte, limit int) ([]models.RawRecord, string, error) {
 	var oracleData struct {
 		LastUpdatedTimestamp string `json:"last_updated_timestamp"`
@@ -206,7 +206,7 @@ func (p *CloudProviderParser) parseOracle(data []byte, limit int) ([]models.RawR
 	var records []models.RawRecord
 	targetRegion := p.Region
 	if targetRegion == "" {
-		targetRegion = "ap-batam-1" // Default Indonesia North
+		targetRegion = "ap-batam-1" // Default Singapore North
 	}
 
 	for _, region := range oracleData.Regions {
@@ -232,7 +232,7 @@ func (p *CloudProviderParser) parseOracle(data []byte, limit int) ([]models.RawR
 }
 
 // parseAzure parses Azure ServiceTags_Public_*.json format
-// Filter by name: AzureCloud.indonesiacentral
+// Filter by name: AzureCloud.singaporecentral
 func (p *CloudProviderParser) parseAzure(data []byte, limit int) ([]models.RawRecord, string, error) {
 	var azureData struct {
 		ChangeNumber int `json:"changeNumber"`
@@ -257,11 +257,11 @@ func (p *CloudProviderParser) parseAzure(data []byte, limit int) ([]models.RawRe
 	var records []models.RawRecord
 	targetName := p.Region
 	if targetName == "" {
-		targetName = "indonesiacentral" // Default
+		targetName = "singaporecentral" // Default
 	}
 
 	for _, value := range azureData.Values {
-		// Match AzureCloud.indonesiacentral or just indonesiacentral
+		// Match AzureCloud.singaporecentral or just singaporecentral
 		if strings.Contains(strings.ToLower(value.Name), targetName) ||
 			strings.Contains(strings.ToLower(value.Properties.Region), targetName) {
 			

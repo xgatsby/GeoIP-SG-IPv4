@@ -1,9 +1,9 @@
-# GeoIP Indonesia IPv4 — Validation, Reconciliation & Release Policy
+﻿# GeoIP Singapore IPv4 — Validation, Reconciliation & Release Policy
 # Semua ambang batas dapat diaudit dan diubah tanpa mengubah kode program.
 
 version: "1.0"
 
-target_country: "ID"
+target_country: "SG"
 
 paths:
   inbox_dir: "data/inbox/unclassified"
@@ -75,7 +75,7 @@ reconciliation:
   exclude_special_use_ipv4: true
 
 release:
-  ruleset_name: "geoip-id-ipv4"
+  ruleset_name: "geoip-sg-ipv4"
   # Format versi sing-box headless rule-set JSON (1 sudah cukup untuk ip_cidr-only)
   singbox_ruleset_version: 1
   # Nama binary sing-box (bisa diisi path lengkap seperti C:/Tools/sing-box/sing-box.exe)

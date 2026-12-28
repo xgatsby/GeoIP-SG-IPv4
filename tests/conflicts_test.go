@@ -1,14 +1,14 @@
-package tests
+﻿package tests
 
 import (
 	"os"
 	"path/filepath"
 	"testing"
 
-	"geoip-indonesia-ipv4/src/config"
-	"geoip-indonesia-ipv4/src/models"
-	"geoip-indonesia-ipv4/src/reconciliation"
-	"geoip-indonesia-ipv4/src/validation"
+	"geoip-singapore-ipv4/src/config"
+	"geoip-singapore-ipv4/src/models"
+	"geoip-singapore-ipv4/src/reconciliation"
+	"geoip-singapore-ipv4/src/validation"
 )
 
 func TestReconciliationCorroboratedSingleSourceAndConflict(t *testing.T) {

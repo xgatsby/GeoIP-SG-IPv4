@@ -1,4 +1,4 @@
-package parsers
+﻿package parsers
 
 import (
 	"fmt"
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 
 	"github.com/oschwald/maxminddb-golang"
 )

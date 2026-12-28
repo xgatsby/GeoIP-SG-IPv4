@@ -1,4 +1,4 @@
-package tests
+﻿package tests
 
 import (
 	"encoding/json"
@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"geoip-indonesia-ipv4/src/compiler"
-	"geoip-indonesia-ipv4/src/config"
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/compiler"
+	"geoip-singapore-ipv4/src/config"
+	"geoip-singapore-ipv4/src/models"
 )
 
 func TestSingBoxCompileJSONAndDeterminism(t *testing.T) {

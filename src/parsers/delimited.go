@@ -1,4 +1,4 @@
-package parsers
+﻿package parsers
 
 import (
 	"bufio"
@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 )
 
 // DelimitedParser membaca file CSV dan TSV termasuk:

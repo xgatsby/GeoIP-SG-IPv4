@@ -1,11 +1,11 @@
-package parsers
+﻿package parsers
 
 import (
 	"os"
 	"path/filepath"
 	"testing"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 )
 
 func TestMMDBCountryDoesNotFallbackToRegisteredCountry(t *testing.T) {

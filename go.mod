@@ -1,4 +1,4 @@
-module geoip-indonesia-ipv4
+module geoip-singapore-ipv4
 
 go 1.27
 

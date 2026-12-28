@@ -1,4 +1,4 @@
-package parsers
+﻿package parsers
 
 import (
 	"bufio"
@@ -9,7 +9,7 @@ import (
 	"os"
 	"strings"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 )
 
 // JSONParser mendukung:

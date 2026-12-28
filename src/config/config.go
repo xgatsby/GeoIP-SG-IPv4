@@ -1,4 +1,4 @@
-package config
+﻿package config
 
 import (
 	"fmt"
@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 
 	"gopkg.in/yaml.v3"
 )
@@ -113,7 +113,7 @@ func DefaultValidationConfig() *models.ValidationConfig {
 			ExcludeSpecialUseIPv4: true,
 		},
 		Release: models.ReleasePolicy{
-			RuleSetName:           "geoip-id-ipv4",
+			RuleSetName:           "geoip-sg-ipv4",
 			SingBoxRuleSetVersion: 1,
 			SingBoxBinary:         "sing-box",
 			RequireSingBoxBinary:  false,

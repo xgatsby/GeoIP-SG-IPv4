@@ -1,4 +1,4 @@
-package file_detection
+﻿package file_detection
 
 import (
 	"archive/zip"
@@ -14,7 +14,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 )
 
 var (

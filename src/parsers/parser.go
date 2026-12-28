@@ -1,10 +1,10 @@
-package parsers
+﻿package parsers
 
 import (
 	"fmt"
 	"strings"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 )
 
 // Parser mendefinisikan kontrak standar untuk membaca dan menginspeksi sumber data.

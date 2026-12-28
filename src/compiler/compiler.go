@@ -1,4 +1,4 @@
-package compiler
+﻿package compiler
 
 import (
 	"bytes"
@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"geoip-indonesia-ipv4/src/ingestion"
-	"geoip-indonesia-ipv4/src/models"
-	"geoip-indonesia-ipv4/src/normalization"
+	"geoip-singapore-ipv4/src/ingestion"
+	"geoip-singapore-ipv4/src/models"
+	"geoip-singapore-ipv4/src/normalization"
 )
 
 // Compile menyaring dataset master sesuai kebijakan rilis, menghasilkan file

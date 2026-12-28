@@ -1,4 +1,4 @@
-package tests
+﻿package tests
 
 import (
 	"encoding/json"
@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 	"gopkg.in/yaml.v3"
 )
 

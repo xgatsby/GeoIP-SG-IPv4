@@ -1,4 +1,4 @@
-package parsers
+﻿package parsers
 
 import (
 	"bufio"
@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/models"
 )
 
 // TextCIDRParser membaca daftar CIDR teks polos (satu CIDR per baris, opsional komentar # atau ;).

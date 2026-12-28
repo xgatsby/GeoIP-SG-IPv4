@@ -1,4 +1,4 @@
-package tests
+﻿package tests
 
 import (
 	"bytes"
@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"geoip-indonesia-ipv4/src/config"
-	"geoip-indonesia-ipv4/src/ingestion"
-	"geoip-indonesia-ipv4/src/models"
+	"geoip-singapore-ipv4/src/config"
+	"geoip-singapore-ipv4/src/ingestion"
+	"geoip-singapore-ipv4/src/models"
 )
 
 func TestIntakeImmutableRawCopyAndStagingExtracted(t *testing.T) {

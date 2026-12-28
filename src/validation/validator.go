@@ -1,4 +1,4 @@
-package validation
+﻿package validation
 
 import (
 	"encoding/json"
@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	"geoip-indonesia-ipv4/src/config"
-	"geoip-indonesia-ipv4/src/file_detection"
-	"geoip-indonesia-ipv4/src/ingestion"
-	"geoip-indonesia-ipv4/src/models"
-	"geoip-indonesia-ipv4/src/parsers"
+	"geoip-singapore-ipv4/src/config"
+	"geoip-singapore-ipv4/src/file_detection"
+	"geoip-singapore-ipv4/src/ingestion"
+	"geoip-singapore-ipv4/src/models"
+	"geoip-singapore-ipv4/src/parsers"
 )
 
 // ValidateFile mengevaluasi satu file berdasarkan format aktual, struktur data,
