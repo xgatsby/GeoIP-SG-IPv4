@@ -13,41 +13,21 @@ dist/
 logs/*.log
 logs/*.jsonl
 
-# Local raw and intermediate datasets (keep folder structure via .gitkeep)
-data/inbox/unclassified/*
-!data/inbox/unclassified/.gitkeep
-data/quarantine/unknown-format/*
-!data/quarantine/unknown-format/.gitkeep
-data/quarantine/insufficient-metadata/*
-!data/quarantine/insufficient-metadata/.gitkeep
-data/quarantine/needs-review/*
-!data/quarantine/needs-review/.gitkeep
-data/raw/**/*
-!data/raw/**/
-!data/raw/**/.gitkeep
-data/staging/**/*
-!data/staging/**/
-!data/staging/**/.gitkeep
-data/normalized/*
-!data/normalized/.gitkeep
-data/reconciled/*
-!data/reconciled/.gitkeep
-data/master/*
-!data/master/.gitkeep
-data/reports/**/*
-!data/reports/**/
-!data/reports/**/.gitkeep
+# Exclude all markdown files
+*.md
+!README.md
 
-# Generated rule-set artifacts (publish .srs only; ignore .json)
-output/sing-box/*.json
-!output/sing-box/*.srs
+# Exclude specific folders
+.kiro/
+.qodo/
+data/
+hy2-config/
+
+# Local raw and intermediate datasets (already excluded via data/)
+# (kept for reference if needed later)
 
 # Go workspace / IDE / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-
-
-# Hysteria2 config (berisi data rahasia, jangan di-push)
-/hy2-config/
